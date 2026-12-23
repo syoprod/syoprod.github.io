@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DUPED | a surreal VR mystery</title>
+<meta name="description" content="DUPED is a surreal psychological VR mystery set in 2008. Wishlist it on Steam.">
+<meta property="og:title" content="DUPED">
+<meta property="og:description" content="So wake up. Wishlist DUPED on Steam.">
+<meta property="og:image" content="assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo.png">
+<style>
+@font-face{font-family:Duped;src:url(assets/DUPED-Regular.ttf)}
+:root{--red:#f5062b;--ink:#d9d4d4;--dim:#8c8486;--bg:#040203}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,Segoe UI,sans-serif;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+a{color:var(--ink)}
+.hero{min-height:100svh;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:7vh 20px 6vh;text-align:center}
+.hero picture,.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero picture{-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+.hero>*:not(picture){position:relative}
+h1 img{width:min(620px,82vw);display:block}
+h2{-webkit-text-stroke:1px currentColor;font:400 clamp(28px,4.5vw,44px)/1.2 Duped,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin-bottom:28px;text-align:center}
+.btn{-webkit-text-stroke:.6px currentColor;display:inline-block;border:1px solid var(--red);color:#fff;text-decoration:none;padding:14px 30px;font:400 20px Duped,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:#0c0203cc;transition:background .25s,box-shadow .25s}
+.btn:hover,.btn:focus-visible{background:var(--red);box-shadow:0 0 34px #f5062b88}
+section{max-width:1080px;margin:0 auto;padding:90px 22px}
+.video{position:relative;aspect-ratio:16/9;background:#000 url(assets/share.jpg) center/cover;border:1px solid #3a0a12}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video a{text-decoration:none;position:absolute;inset:0;display:grid;place-items:center;background:#0005}
+.video span{width:84px;height:84px;border-radius:50%;border:2px solid #fff;background:#000a;display:grid;place-items:center;font-size:28px;padding-left:6px}
+.story{max-width:680px;text-align:center}
+.story p{margin-bottom:18px}
+.story .wake{-webkit-text-stroke:1.4px currentColor;font:400 clamp(30px,6vw,54px) Duped,system-ui,sans-serif;color:var(--red);margin-top:36px}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.shots button{border:1px solid #241418;background:none;cursor:zoom-in;aspect-ratio:16/9;overflow:hidden}
+.shots img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.shots button:hover img{transform:scale(1.05)}
+dialog{margin:auto;border:0;background:none;max-width:96vw;cursor:zoom-out}
+dialog img{max-width:96vw;max-height:90vh;display:block}
+dialog::backdrop{background:#000e}
+.dev{text-align:center;max-width:640px}
+.links{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+footer{text-align:center;padding:60px 22px 40px;color:var(--dim);font-size:14px;border-top:1px solid #1c0b0e}
+footer .btn{margin-bottom:34px;color:#fff;font-size:20px}
+@media(prefers-reduced-motion:reduce){canvas{display:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="embers" aria-hidden="true"></canvas>
+<header class="hero">
+  <picture><source media="(max-aspect-ratio:1/1)" srcset="assets/hero-tall.jpg"><img class="bg" src="assets/hero.jpg" alt="Anderson falling through darkness, reaching for a red-lit door"></picture>
+  <h1><img src="assets/logo.png" alt="DUPED" id="title"></h1>
+  <a class="btn" href="https://store.steampowered.com/app/4843080" target="_blank" rel="noopener">Wishlist on Steam</a>
+</header>
+<main>
+<section id="trailer">
+  <h2>Teaser</h2>
+  <div class="video" id="video"><a href="https://youtu.be/Ck0KKcQzm8M" target="_blank" rel="noopener" aria-label="Play the teaser trailer"><span>&#9654;</span></a></div>
+</section>
+<section class="story" id="story">
+  <h2>The Story</h2>
+  <p>It is 2008. An anomaly swallows your office building, and you come to in a forest that feels like a simulation.</p>
+  <p>With a mechanical arm and forgotten lab terminals, you have to work out why a dimensional transfer failed.</p>
+  <p>Get to the Synthetix Pillar. Get home.</p>
+  <p class="wake">So wake up.</p>
+</section>
+<section id="screens">
+  <h2>Screenshots</h2>
+  <div class="shots">
+    <button><img src="assets/wake.jpg" loading="lazy" alt="A blue room covered in the words wake up"></button>
+    <button><img src="assets/desk.jpg" loading="lazy" alt="Anderson's desk in the 2008 office"></button>
+    <button><img src="assets/door.jpg" loading="lazy" alt="A red door standing in the void"></button>
+    <button><img src="assets/forest.jpg" loading="lazy" alt="Reading a note by phone light in the forest"></button>
+    <button><img src="assets/bench.jpg" loading="lazy" alt="A workbench of tools and weapons"></button>
+    <button><img src="assets/menu.jpg" loading="lazy" alt="The main menu hall with tall pillars"></button>
+  </div>
+</section>
+<section class="dev" id="developer">
+  <h2>The Developer</h2>
+  <p>DUPED is a VR game developed by Sebastian Morejon and published by SYO.</p>
+  <div class="links">
+    <a href="https://www.youtube.com/@syoprod" target="_blank" rel="noopener">YouTube</a>
+    <a href="https://www.tiktok.com/@syoprod.official" target="_blank" rel="noopener">TikTok</a>
+    <a href="https://store.steampowered.com/app/4843080" target="_blank" rel="noopener">Steam</a>
+  </div>
+</section>
+</main>
+<footer>
+  <a class="btn" href="https://store.steampowered.com/app/4843080" target="_blank" rel="noopener">Wishlist on Steam</a>
+  <p>Coming soon to PC VR (OpenXR headsets).<br>Contains smoking, self-harm and profanity.<br>&copy; 2026 SYO</p>
+</footer>
+<dialog id="zoom"><img alt=""></dialog>
+<script>
+// trailer: embed when hosted; from a local file YouTube refuses embeds, so keep the link
+const v=document.getElementById('video');
+v.querySelector('a').addEventListener('click',e=>{
+  if(location.protocol==='file:')return;
+  e.preventDefault();
+  v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/Ck0KKcQzm8M?autoplay=1&rel=0" title="DUPED teaser" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+});
+const d=document.getElementById('zoom');
+document.querySelectorAll('.shots button').forEach(b=>b.onclick=()=>{const i=b.querySelector('img'),z=d.querySelector('img');z.src=i.src;z.alt=i.alt;d.showModal()});
+d.onclick=()=>d.close();
+const c=document.getElementById('embers'),x=c.getContext('2d');let P=[],W,H;
+function size(){W=c.width=innerWidth;H=c.height=innerHeight;P=Array.from({length:Math.min(110,W/11)},()=>({x:Math.random()*W,y:Math.random()*H,r:.5+Math.random()*1.8,s:4+Math.random()*12,p:Math.random()*6.3,red:Math.random()<.7}))}
+addEventListener('resize',size);size();
+let last=0;
+(function draw(t){
+  const dt=Math.min(.05,(t-last)/1000||0);last=t;x.clearRect(0,0,W,H);
+  for(const p of P){
+    p.y-=p.s*dt;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}
+    x.globalAlpha=.25+.35*(1+Math.sin(t/1400+p.p))/2;x.fillStyle=p.red?'#ff2a1c':'#b9a3a3';
+    x.beginPath();x.arc(p.x+Math.sin(t/3000+p.p)*14,p.y,p.r,0,7);x.fill();
+  }
+  requestAnimationFrame(draw);
+})(0);
+</script>
+</body>
+</html>
